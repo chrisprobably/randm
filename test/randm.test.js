@@ -45,7 +45,7 @@ t.test(
     t.type(chance, "boolean");
     console.log("randm.oneIn(2)", chance);
     t.end();
-  }
+  },
 );
 
 t.test("randm.oneIn(1) always returns true", function (t) {
@@ -60,7 +60,7 @@ t.test(
     const val = randm.artilleryDie();
     t.match(val, /2|4|6|8|10|MISS/);
     t.end();
-  }
+  },
 );
 
 t.test("randm.artilleryDie.MISS is equal to a string of 'MISS'", function (t) {
@@ -77,7 +77,7 @@ t.test(
     t.ok(direction >= 0 && direction <= 359);
     t.type(isHit, "boolean");
     t.end();
-  }
+  },
 );
 
 t.test(
@@ -87,7 +87,7 @@ t.test(
     console.log("randm.diceRoll()", diceRoll);
     t.match(diceRoll, /[1-6]/);
     t.end();
-  }
+  },
 );
 
 t.test("generates dice roll with the passed die size", function (t) {
@@ -118,7 +118,7 @@ t.test(
     console.log('randm.diceRoll("33d1")', diceRoll);
     t.equal(33, diceRoll);
     t.end();
-  }
+  },
 );
 
 t.test("generates dice roll with a positive modifier", function (t) {
@@ -135,7 +135,7 @@ t.test(
     console.log('randm.diceRoll("d1+22")', diceRoll);
     t.equal(23, diceRoll);
     t.end();
-  }
+  },
 );
 
 t.test("generates dice roll for d3+2", function (t) {
@@ -188,7 +188,7 @@ t.test("generates a random Date between two Dates", function (t) {
 
   const randDate = randm.date.between(
     new Date(timeNow - threeDaysInMillis),
-    new Date(timeNow)
+    new Date(timeNow),
   );
 
   console.log("randm.date.between(3 days ago, now)", randDate);
@@ -229,7 +229,7 @@ t.test(
     const val = randm.from(["narnia"]);
     t.equal(val, "narnia");
     t.end();
-  }
+  },
 );
 
 t.test("happens one out of one is always true", function (t) {
@@ -263,7 +263,7 @@ t.test(
     const val = randm.int.between(5, 8);
     t.equal(val, 33);
     t.end();
-  }
+  },
 );
 
 t.test("next sets the next diceRoll result", function (t) {
@@ -282,7 +282,7 @@ t.test(
     t.not(randm.diceRoll(), 99);
     t.ok(subsequentRoll >= 1 && subsequentRoll <= 6);
     t.end();
-  }
+  },
 );
 
 t.test(
@@ -293,7 +293,7 @@ t.test(
     t.equal(randm.diceRoll(), 200);
     t.equal(randm.diceRoll(), 300);
     t.end();
-  }
+  },
 );
 
 t.test(
@@ -306,7 +306,7 @@ t.test(
     const subsequentRoll = randm.diceRoll();
     t.ok(subsequentRoll >= 1 && subsequentRoll <= 6);
     t.end();
-  }
+  },
 );
 
 t.test("calling returns overwrites the previous return value", function (t) {
@@ -366,7 +366,7 @@ t.test(
     t.ok(randm.diceRollBeats(1));
     console.log("randm.diceRollBeats(4)", randm.diceRollBeats(4));
     t.end();
-  }
+  },
 );
 
 t.test(
@@ -374,7 +374,7 @@ t.test(
   function (t) {
     t.notOk(randm.diceRollBeats(7));
     t.end();
-  }
+  },
 );
 
 t.test(
@@ -383,10 +383,10 @@ t.test(
     t.ok(randm.diceRollOf("d3+6").isGreaterThanOrEqual(7));
     console.log(
       "randm.diceRollOf('3d6').isGreaterThanOrEqual(4)",
-      randm.diceRollOf("3d6").isGreaterThanOrEqual(4)
+      randm.diceRollOf("3d6").isGreaterThanOrEqual(4),
     );
     t.end();
-  }
+  },
 );
 
 t.test(
@@ -394,7 +394,7 @@ t.test(
   function (t) {
     t.notOk(randm.diceRollOf("d1").isGreaterThanOrEqual(2));
     t.end();
-  }
+  },
 );
 
 t.test(
@@ -403,10 +403,10 @@ t.test(
     t.ok(randm.diceRollOf("d3+6").beats(7));
     console.log(
       "randm.diceRollOf('3d6').beats(4)",
-      randm.diceRollOf("3d6").beats(4)
+      randm.diceRollOf("3d6").beats(4),
     );
     t.end();
-  }
+  },
 );
 
 t.test(
@@ -414,7 +414,7 @@ t.test(
   function (t) {
     t.notOk(randm.diceRollOf("d1").beats(2));
     t.end();
-  }
+  },
 );
 
 t.test(
@@ -423,10 +423,10 @@ t.test(
     t.ok(randm.diceRollOf("d3+6").isGreaterThan(6));
     console.log(
       "randm.diceRollOf('3d6').isGreaterThan(4)",
-      randm.diceRollOf("3d6").isGreaterThan(4)
+      randm.diceRollOf("3d6").isGreaterThan(4),
     );
     t.end();
-  }
+  },
 );
 
 t.test(
@@ -434,7 +434,7 @@ t.test(
   function (t) {
     t.notOk(randm.diceRollOf("d1").isGreaterThan(1));
     t.end();
-  }
+  },
 );
 
 t.test(
@@ -443,10 +443,10 @@ t.test(
     t.ok(randm.diceRollOf("d6").isLessThan(7));
     console.log(
       "randm.diceRollOf('d6').isLessThan(4)",
-      randm.diceRollOf("d6").isLessThan(4)
+      randm.diceRollOf("d6").isLessThan(4),
     );
     t.end();
-  }
+  },
 );
 
 t.test(
@@ -454,7 +454,7 @@ t.test(
   function (t) {
     t.notOk(randm.diceRollOf("3d6+2").isLessThan(5));
     t.end();
-  }
+  },
 );
 
 t.test(
@@ -463,10 +463,10 @@ t.test(
     t.ok(randm.diceRollOf("d1").isLessThanOrEqual(1));
     console.log(
       "randm.diceRollOf('d6').isLessThanOrEqual(4)",
-      randm.diceRollOf("d6").isLessThanOrEqual(4)
+      randm.diceRollOf("d6").isLessThanOrEqual(4),
     );
     t.end();
-  }
+  },
 );
 
 t.test(
@@ -474,7 +474,7 @@ t.test(
   function (t) {
     t.notOk(randm.diceRollOf("3d6+2").isLessThanOrEqual(6));
     t.end();
-  }
+  },
 );
 
 t.test(
@@ -486,10 +486,10 @@ t.test(
     t.same(rolls, [3]);
     console.log(
       'randm.diceRollOf("3d6+2").rolls()',
-      randm.diceRollOf("3d6+2").rolls()
+      randm.diceRollOf("3d6+2").rolls(),
     );
     t.end();
-  }
+  },
 );
 
 t.test(
@@ -499,7 +499,7 @@ t.test(
     const { total: rollTotal } = randm.diceRollOf("d1+2").roll();
     t.equal(rollsTotal, rollTotal);
     t.end();
-  }
+  },
 );
 
 t.test(
@@ -510,7 +510,7 @@ t.test(
     t.equal(total, 8);
     t.same(rolls, [1, 2, 3]);
     t.end();
-  }
+  },
 );
 
 t.test(
@@ -521,7 +521,7 @@ t.test(
     t.equal(total, 5);
     t.same(rolls, [2, 3]);
     t.end();
-  }
+  },
 );
 
 t.test(
@@ -531,7 +531,7 @@ t.test(
     const { modifier } = randm.diceRollOf("d6+8").rolls();
     t.equal(modifier, "+8");
     t.end();
-  }
+  },
 );
 
 t.test(
@@ -545,7 +545,7 @@ t.test(
     t.equal(modifier, "+1");
     t.equal(total, 8);
     t.end();
-  }
+  },
 );
 
 t.test(
@@ -556,7 +556,7 @@ t.test(
     const val = randm.int.between(22, 22);
     t.equal(val, 22);
     t.end();
-  }
+  },
 );
 
 t.test(
@@ -567,7 +567,7 @@ t.test(
     const val = randm.diceRoll("d1");
     t.equal(val, 1);
     t.end();
-  }
+  },
 );
 
 t.test(
@@ -578,7 +578,7 @@ t.test(
     const val = randm.diceRoll("d1");
     t.equal(val, 1);
     t.end();
-  }
+  },
 );
 
 t.test("randm.next can be used after a randm.next.reset()", function (t) {

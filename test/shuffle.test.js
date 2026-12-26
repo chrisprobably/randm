@@ -34,7 +34,7 @@ t.test("randm.shuffle randomly re-orders an array of objects", function (t) {
   const shuffled = randm.shuffle(orig);
   console.log(
     'randm.shuffle([{ a: 1, b: "so" }, { a: 2, b: "huh" }, { a: 3, b: "wo" }, { a: 4, b: "ge" }])',
-    shuffled
+    shuffled,
   );
   t.notSame(orig, shuffled);
   t.end();
@@ -58,7 +58,7 @@ t.test(
     t.same(orig, shuffled);
     t.equal(shuffled, 1234);
     t.end();
-  }
+  },
 );
 
 t.test("randm.shuffle does not mutate the passed array", function (t) {
@@ -78,7 +78,7 @@ t.test(
     const shuffled = randm.shuffle(originalArray);
     t.same(shuffled, ["mocked", "items"]);
     t.end();
-  }
+  },
 );
 
 t.test(
@@ -91,5 +91,5 @@ t.test(
     t.same(shuffled1, ["mocked", "items1"]);
     t.same(shuffled2, ["mocked", "items2"]);
     t.end();
-  }
+  },
 );

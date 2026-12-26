@@ -13,7 +13,7 @@ t.test(
     t.equal(picked, "foo");
     t.equal(bag.contents().length, 0);
     t.end();
-  }
+  },
 );
 
 t.test(
@@ -22,7 +22,7 @@ t.test(
     const bag = randm.bag(["hi"]);
     t.notOk(bag.isEmpty());
     t.end();
-  }
+  },
 );
 
 t.test(
@@ -37,7 +37,7 @@ t.test(
     bag.reset();
     t.same(bag.contents(), originalContents);
     t.end();
-  }
+  },
 );
 
 t.test(
@@ -50,7 +50,7 @@ t.test(
     t.equal(bag.contents().length, 0);
     t.same(bag.contents(), []);
     t.end();
-  }
+  },
 );
 
 t.test(
@@ -62,7 +62,7 @@ t.test(
     t.equal(bag.contents().length, 1);
     t.same(bag.contents(), ["one"]);
     t.end();
-  }
+  },
 );
 
 t.test(
@@ -81,7 +81,7 @@ t.test(
     bag.reset();
     t.same(bag.contents(), originalContents);
     t.end();
-  }
+  },
 );
 
 t.test("calling pick on an empty randm.bag throws an error", function (t) {
@@ -108,7 +108,7 @@ t.test(
     t.equal(bag.pick(), "mockedTwo");
     t.equal(bag.pick(), "mockedThree");
     t.end();
-  }
+  },
 );
 
 t.test(
@@ -121,5 +121,5 @@ t.test(
     randm.next.reset();
     t.equal(bag.pick(), "original");
     t.end();
-  }
+  },
 );
