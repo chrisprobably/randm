@@ -33,6 +33,14 @@ yarn add randm
 - `randm.dateTime()` - returns a random `Date` with the time between epoch and now
 - `randm.date.between(new Date(1997, 0, 1), new Date(2000, 0, 1))` - returns a `Date` between January 1st, 1997 and January 1st 2000.
 
+### Seeds and PRNG
+
+By default randm uses `Math.random` as the RNG, which uses a hidden seed. To switch to a PRNG, use `randm.seed()`.
+
+- `randm.seed(42)` - sets the seed to 42, from then on randm returns the same sequence of values every time it's seeded with 42
+- `randm.seed("level-1")` - sets the seed to 'level-1'
+- `randm.seed.reset()` - stops using the seed and sets the RNG back to `Math.random`
+
 ### Dice
 
 - `randm.diceRoll()` - returns the result of rolling a six-sided die (an integer from 1 to 6)
@@ -191,6 +199,11 @@ randm.diceRollOf("3d6+2").rolls();
 ### Typescript support
 
 randm comes bundled with a Typescript declaration file, it should be automatically picked up by your IDE. If not, you can find it at `node_modules/randm/randm.d.ts`.
+
+### Attributions and thanks
+
+- The hashString function in randm was based on bryc's [cyrb53](https://raw.githubusercontent.com/bryc/code/master/jshash/experimental/cyrb53.js) hash function.
+- The mulberry32 implementation is based on the implementation from bryc's [PRNGs.md](https://github.com/bryc/code/blob/master/jshash/PRNGs.md) document which is a great read if you are interested in learning more about pseudorandom number generators.
 
 ### Thankyou!
 
