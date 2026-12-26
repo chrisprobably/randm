@@ -17,7 +17,7 @@ declare module "randm" {
   interface Randm {
     any(): number;
     seed: {
-      (seed: number): void;
+      (seed: number | string): void;
       reset(): void;
     };
     bool(): boolean;
