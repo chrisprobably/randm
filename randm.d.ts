@@ -16,6 +16,10 @@ declare module "randm" {
 
   interface Randm {
     any(): number;
+    seed: {
+      (seed: number): void;
+      reset(): void;
+    };
     bool(): boolean;
     coinFlip(): "heads" | "tails";
     dateTime(): Date;

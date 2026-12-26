@@ -21,6 +21,16 @@ const diceRollDetails = (die) => {
   };
 };
 
+const mulberry32 = (s) => {
+  s |= 0;
+  return () => {
+    s = (s + 0x6d2b79f5) | 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 2 ** 32;
+  };
+};
+
 class Bag {
   constructor(contents) {
     this._contents = contents?.length > 0 ? [...contents] : [];
@@ -47,8 +57,10 @@ class Bag {
   }
 }
 
+let rng = Math.random;
+
 const randm = {
-  any: () => Math.random(),
+  any: () => rng(),
   bool: () => !!randm.int.between(0, 1),
   coinFlip: () => (randm.bool() ? "heads" : "tails"),
   dateTime: () => new Date(randm.int.between(0, Date.now())),
@@ -150,5 +162,16 @@ addMockingToFunctions(randm.int, randm.next.int);
 addMockingToFunctionsFromClass(Bag.prototype, randm.next.bag);
 
 randm.artilleryDie.MISS = "MISS";
+
+randm.seed = Object.assign(
+  (s) => {
+    rng = mulberry32(s);
+  },
+  {
+    reset: () => {
+      rng = Math.random;
+    },
+  },
+);
 
 module.exports = randm;
