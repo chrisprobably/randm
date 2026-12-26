@@ -5,7 +5,10 @@
   "description": "Easy to use JS random generator for generating random numbers, dice rolls, dates etc... Small footprint (<1Kb gzipped) library with Typescript support that can be used in a browser or node environment.",
   "author": "Chris Probably",
   "license": "MIT",
-  "repository": "git://github.com/chrisprobably/randm.git",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chrisprobably/randm.git"
+  },
   "keywords": [
     "random",
     "rng",
@@ -30,9 +33,9 @@
     }
   ],
   "devDependencies": {
-    "@size-limit/preset-small-lib": "^11.2.0",
-    "prettier": "^3.5.3",
-    "semantic-release": "^24.2.5",
-    "tap": "^21.1.0"
+    "@size-limit/preset-small-lib": "^14.3.0",
+    "prettier": "^3.10.3",
+    "semantic-release": "^25.0.9",
+    "tap": "^21.8.2"
   }
 }
